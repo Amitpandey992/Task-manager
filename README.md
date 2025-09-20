@@ -6,19 +6,17 @@ A comprehensive task management application built with React frontend and Node.j
 
 ### Core Task Management
 - ✅ **Task Creation**: Create tasks with title, description, due date, and priority
-- ✅ **Task List**: View all tasks with pagination and filtering
+- ✅ **Task List**: View all tasks with load more functionality
 - ✅ **Task Details**: Detailed view of individual tasks
-- ✅ **Task Editing**: Update task details including title, description, and due date
+- ✅ **Task Editing**: Update task details, including title, description, and due date
 - ✅ **Task Deletion**: Delete tasks with confirmation dialog
 - ✅ **Task Status Update**: Mark tasks as pending, in-progress, or completed
 
 ### User Management
 - ✅ **User Authentication**: Secure login/register system with JWT tokens
-- ✅ **User Authorization**: Role-based access control (User/Admin)
-- ✅ **User Management**: Admin can manage users and assign tasks
 
 ### Priority Management
-- ✅ **Priority Lists**: Drag-and-drop tasks between priority levels
+- ✅ **Priority Lists**: Update Task's priority through editing tasks.
 - ✅ **Color Coding**: Visual priority identification with color-coded lists
 - ✅ **Priority Levels**: Low, Medium, High, and Urgent priorities
 
@@ -27,7 +25,6 @@ A comprehensive task management application built with React frontend and Node.j
 - ✅ **Real-time Updates**: AJAX-based task management
 - ✅ **Task Assignment**: Assign tasks to specific users
 - ✅ **Overdue Indicators**: Visual indicators for overdue tasks
-- ✅ **Filtering & Search**: Filter tasks by status and priority
 
 ## Technology Stack
 
@@ -41,7 +38,6 @@ A comprehensive task management application built with React frontend and Node.j
 ### Frontend
 - React 18 with functional components and hooks
 - React Router for navigation
-- React Beautiful DnD for drag-and-drop
 - Axios for API calls
 - CSS3 with modern styling
 
@@ -99,7 +95,7 @@ npm install
 npm start
 ```
 
-The application will be available at `http://localhost:3000` and the API at `http://localhost:5000`.
+The application will be available at `http://localhost:5173` and the API at `http://localhost:5000`.
 
 ## API Endpoints
 
@@ -109,7 +105,7 @@ The application will be available at `http://localhost:3000` and the API at `htt
 - `GET /api/auth/me` - Get current user
 
 ### Tasks
-- `GET /api/tasks` - Get all tasks (with pagination and filtering)
+- `GET /api/tasks` - Get all tasks 
 - `GET /api/tasks/:id` - Get specific task
 - `POST /api/tasks` - Create new task
 - `PUT /api/tasks/:id` - Update task
@@ -117,26 +113,13 @@ The application will be available at `http://localhost:3000` and the API at `htt
 - `PATCH /api/tasks/:id/status` - Update task status
 - `PATCH /api/tasks/:id/priority` - Update task priority
 
-### Users (Admin only)
-- `GET /api/users` - Get all users
-- `GET /api/users/:id` - Get specific user
-- `PATCH /api/users/:id/role` - Update user role
-- `DELETE /api/users/:id` - Delete user
-
 ## Usage
 
 ### Getting Started
 1. Register a new account or login
 2. Create your first task using the "Create New Task" button
-3. Drag tasks between priority columns to change their priority
-4. Click on tasks to view details or edit them
-5. Use filters to find specific tasks
-
-### Admin Features
-- Access user management through the "Manage Users" link in the navbar
-- Change user roles between User and Admin
-- Delete users (with confirmation)
-
+3. Click on tasks to view details or edit them
+   
 ### Task Management
 - **Create**: Click "Create New Task" and fill in the form
 - **Edit**: Click the "Edit" button on any task card
@@ -149,12 +132,12 @@ The application will be available at `http://localhost:3000` and the API at `htt
 
 ```
 task-management/
-├── client/                 # React frontend
+├── client/                 # Vite frontend
 │   ├── public/
 │   ├── src/
 │   │   ├── components/     # React components
 │   │   ├── contexts/       # React contexts
-│   │   └── App.js         # Main app component
+│   │   └── App.jsx        # Main app component
 │   └── package.json
 ├── server/                 # Node.js backend
 │   ├── controllers/        # Route controllers

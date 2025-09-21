@@ -3,7 +3,7 @@ import { Task } from "../models/task.model.js";
 export class TaskController {
     static async getAllTasks(req, res) {
         try {
-            const tasks = await Task.find({})
+            const tasks = await Task.find({ createdBy: req.user._id })
                 .populate("assignedTo", "username email")
                 .sort({ createdAt: -1 });
 
